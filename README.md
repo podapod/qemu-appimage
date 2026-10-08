@@ -70,10 +70,9 @@ Options
 ### Container
 
 Any argument for the container image will be passed to [the `configure`
-script][2] used to enable or disable QEMU features at build time. These are some
-of the available options:
+script][2] used to enable or disable QEMU features at build time.
 
-<details><summary>Options</summary>
+<details><summary>These are some of the available options:</summary>
 
 ```
 Usage: configure [options]
@@ -82,16 +81,30 @@ Options: [defaults in brackets after descriptions]
 Standard options:
   --help                   print this message
   --target-list=LIST       set target list (default: build all)
-                           Available targets: aarch64-softmmu alpha-softmmu
-                           arm-softmmu avr-softmmu cris-softmmu hppa-softmmu
+                           Available targets: aarch64_be-linux-user
+                           aarch64-linux-user alpha-linux-user armeb-linux-user
+                           arm-linux-user hexagon-linux-user hppa-linux-user
+                           i386-linux-user loongarch64-linux-user
+                           m68k-linux-user microblazeel-linux-user
+                           microblaze-linux-user mips64el-linux-user
+                           mips64-linux-user mipsel-linux-user mips-linux-user
+                           mipsn32el-linux-user mipsn32-linux-user
+                           or1k-linux-user ppc64le-linux-user ppc64-linux-user
+                           ppc-linux-user riscv32-linux-user riscv64-linux-user
+                           s390x-linux-user sh4eb-linux-user sh4-linux-user
+                           sparc32plus-linux-user sparc64-linux-user
+                           sparc-linux-user x86_64-linux-user
+                           xtensaeb-linux-user xtensa-linux-user
+                           aarch64-softmmu alpha-softmmu arm-softmmu
+                           avr-softmmu hexagon-softmmu hppa-softmmu
                            i386-softmmu loongarch64-softmmu m68k-softmmu
-                           microblaze-softmmu microblazeel-softmmu mips-softmmu
-                           mips64-softmmu mips64el-softmmu mipsel-softmmu
-                           nios2-softmmu or1k-softmmu ppc-softmmu ppc64-softmmu
-                           riscv32-softmmu riscv64-softmmu rx-softmmu
-                           s390x-softmmu sh4-softmmu sh4eb-softmmu
-                           sparc-softmmu sparc64-softmmu tricore-softmmu
-                           x86_64-softmmu xtensa-softmmu xtensaeb-softmmu
+                           microblaze-softmmu mips64el-softmmu mips64-softmmu
+                           mipsel-softmmu mips-softmmu or1k-softmmu
+                           ppc64-softmmu ppc-softmmu riscv32-softmmu
+                           riscv64-softmmu rx-softmmu s390x-softmmu
+                           sh4eb-softmmu sh4-softmmu sparc64-softmmu
+                           sparc-softmmu tricore-softmmu x86_64-softmmu
+                           xtensaeb-softmmu xtensa-softmmu
   --target-list-exclude=LIST exclude a set of targets from the default target-list
 
 Advanced options (experts only):
@@ -102,6 +115,8 @@ Advanced options (experts only):
                            at build time [cc]
   --cxx=CXX                use C++ compiler CXX [c++]
   --objcc=OBJCC            use Objective-C compiler OBJCC [cc]
+  --rustc=RUSTC            use Rust compiler RUSTC [rustc]
+  --rustdoc=RUSTDOC        use rustdoc binary RUSTDOC [rustdoc]
   --extra-cflags=CFLAGS    append extra C compiler flags CFLAGS
   --extra-cxxflags=CXXFLAGS append extra C++ compiler flags CXXFLAGS
   --extra-objcflags=OBJCFLAGS append extra Objective C compiler flags OBJCFLAGS
@@ -109,19 +124,22 @@ Advanced options (experts only):
   --cross-cc-ARCH=CC       use compiler when building ARCH guest test cases
   --cross-cc-cflags-ARCH=  use compiler flags when building ARCH guest tests
   --cross-prefix-ARCH=PREFIX cross compiler prefix when building ARCH guest test cases
-  --python=PYTHON          use specified python [/usr/bin/python3]
+  --python=PYTHON          use specified python [/home/linuxbrew/.linuxbrew/bin/python3]
   --ninja=NINJA            use specified ninja []
   --static                 enable static build [no]
-  --without-default-features default all --enable-* options to "disabled"
-  --without-default-devices  do not include any device that is not needed to
+  --rust-target-triple=TRIPLE  compilation target for Rust code [autodetect]
+  --without-default-features   default all --enable-* options to "disabled"
+  --without-default-devices    do not include any device that is not needed to
                            start the emulator (only use if you are including
                            desired devices in configs/devices/)
   --with-devices-ARCH=NAME override default configs/devices
   --enable-debug           enable common debug build options
   --cpu=CPU                Build for host CPU [x86_64]
   --disable-containers     don't use containers for cross-building
-  --container-engine=TYPE  which container engine to use [auto]
+  --container-command=CMD  which container command to use [autodetect]
   --gdb=GDB-path           gdb to use for gdbstub tests []
+  --wasm64-32bit-address-limit Restrict wasm64 address space to 32-bit (default
+                               is to use the whole 64-bit range).
   --audio-drv-list=CHOICES Set audio driver list [default] (choices: alsa/co
                            reaudio/default/dsound/jack/oss/pa/pipewire/sdl/s
                            ndio)
@@ -143,6 +161,7 @@ Advanced options (experts only):
   --disable-relocatable    toggle relocatable install
   --docdir=VALUE           Base directory for documentation installation
                            (can be empty) [share/doc]
+  --enable-asan            enable address sanitizer
   --enable-block-drv-whitelist-in-tools
                            use block whitelist also in tools instead of only
                            QEMU
@@ -151,6 +170,7 @@ Advanced options (experts only):
   --enable-debug-graph-lock
                            graph lock debugging support
   --enable-debug-mutex     mutex debugging support
+  --enable-debug-remap     syscall buffer debugging support
   --enable-debug-stack-usage
                            measure coroutine stack usage
   --enable-debug-tcg       TCG debugging
@@ -167,13 +187,15 @@ Advanced options (experts only):
                            getrandom()
   --enable-safe-stack      SafeStack Stack Smash Protection (requires
                            clang/llvm and coroutine backend ucontext)
-  --enable-sanitizers      enable default sanitizers
+  --enable-strict-rust-lints
+                           Enable stricter set of Rust warnings
   --enable-strip           Strip targets on install
   --enable-tcg-interpreter TCG with bytecode interpreter (slow)
   --enable-trace-backends=CHOICES
                            Set available tracing backends [log] (choices:
                            dtrace/ftrace/log/nop/simple/syslog/ust)
   --enable-tsan            enable thread sanitizer
+  --enable-ubsan           enable undefined behaviour sanitizer
   --firmwarepath=VALUES    search PATH for firmware files [share/qemu-
                            firmware]
   --iasl=VALUE             Path to ACPI disassembler
@@ -192,17 +214,20 @@ Advanced options (experts only):
                            "manufacturer" name for qemu-ga registry entries
                            [QEMU]
   --qemu-ga-version=VALUE  version number for qemu-ga installer
+  --rtsig-map=VALUE        default value of QEMU_RTSIG_MAP [NULL]
   --smbd=VALUE             Path to smbd for slirp networking
   --sysconfdir=VALUE       Sysconf data directory [etc]
   --tls-priority=VALUE     Default TLS protocol/cipher priority string
                            [NORMAL]
   --with-coroutine=CHOICE  coroutine backend to use (choices:
-                           auto/sigaltstack/ucontext/windows)
+                           auto/sigaltstack/ucontext/wasm/windows)
   --with-pkgversion=VALUE  use specified string as sub-version of the
                            package
   --with-suffix=VALUE      Suffix for QEMU data/modules/config directories
                            (can be empty) [qemu]
   --with-trace-file=VALUE  Trace file prefix for simple backend [trace]
+  --x86-version=CHOICE     tweak required x86_64 architecture version beyond
+                           compiler default [1] (choices: 0/1/2/3/4)
 
 Optional features, enabled with --enable-FEATURE and
 disabled with --disable-FEATURE, default is enabled if available
@@ -212,9 +237,6 @@ disabled with --disable-FEATURE, default is enabled if available
   alsa            ALSA sound support
   attr            attr/xattr support
   auth-pam        PAM access control
-  avx2            AVX2 optimizations
-  avx512bw        AVX512BW optimizations
-  avx512f         AVX512F optimizations
   blkio           libblkio block device driver
   bochs           bochs image format support
   bpf             eBPF support
@@ -239,19 +261,19 @@ disabled with --disable-FEATURE, default is enabled if available
   gcrypt          libgcrypt cryptography support
   gettext         Localization of the GTK+ user interface
   gio             use libgio for D-Bus support
-  glusterfs       Glusterfs block device driver
   gnutls          GNUTLS cryptography support
   gtk             GTK+ user interface
-  gtk-clipboard   clipboard support for the gtk UI (EXPERIMENTAL, MAY HANG)
   guest-agent     Build QEMU Guest Agent
   guest-agent-msi Build MSI package for the QEMU Guest Agent
   hv-balloon      hv-balloon driver (requires Glib 2.68+ GTree API)
   hvf             HVF acceleration support
   iconv           Font glyph conversion support
+  igvm            Independent Guest Virtual Machine (IGVM) file support
   jack            JACK sound support
   keyring         Linux keyring support
   kvm             KVM acceleration support
   l2tpv3          l2tpv3 network backend support
+  libcbor         libcbor support
   libdaxctl       libdaxctl support
   libdw           debuginfo support
   libiscsi        libiscsi userspace initiator
@@ -264,34 +286,39 @@ disabled with --disable-FEATURE, default is enabled if available
   libvduse        build VDUSE Library
   linux-aio       Linux AIO support
   linux-io-uring  Linux io_uring support
-  live-block-migration
-                  block migration in the main migration stream
   lzfse           lzfse support for DMG images
   lzo             lzo compression support
   malloc-trim     enable libc malloc_trim() for memory optimization
   membarrier      membarrier system call (for Linux 4.14+ or Windows
   modules         modules support (non Windows)
   mpath           Multipath persistent reservation passthrough
+  mshv            MSHV acceleration support
   multiprocess    Out of process device emulation support
   netmap          netmap network backend support
   nettle          nettle cryptography support
+  nitro           Nitro acceleration support
   numa            libnuma support
   nvmm            NVMM acceleration support
   opengl          OpenGL support
   oss             OSS sound support
   pa              PulseAudio sound support
   parallels       parallels image format support
+  passt           passt network backend support
   pipewire        PipeWire sound support
   pixman          pixman support
   plugins         TCG plugins via shared library loading
   png             PNG support with libpng
-  pvrdma          Enable PVRDMA support
+  pvg             macOS paravirtualized graphics support
+  qatzip          QATzip compression support
   qcow1           qcow1 image format support
   qed             qed image format support
+  qemu-vnc        standalone VNC server over D-Bus
   qga-vss         build QGA VSS support (broken with MinGW)
+  qpl             Query Processing Library support
   rbd             Ceph block device driver
   rdma            Enable RDMA-based migration
   replication     replication support
+  rust            Rust support
   rutabaga-gfx    rutabaga_gfx support
   sdl             SDL user interface
   sdl-image       SDL Image support for icons
@@ -310,7 +337,9 @@ disabled with --disable-FEATURE, default is enabled if available
   tools           build support utilities that come with QEMU
   tpm             TPM support
   u2f             U2F emulation support
+  uadk            UADK Library support
   usb-redir       libusbredir support
+  valgrind        valgrind debug support for coroutine stacks
   vde             vde network backend support
   vdi             vdi image format support
   vduse-blk-export
@@ -327,8 +356,6 @@ disabled with --disable-FEATURE, default is enabled if available
   vhost-vdpa      vhost-vdpa kernel backend support
   virglrenderer   virgl rendering support
   virtfs          virtio-9p support
-  virtfs-proxy-helper
-                  virtio-9p proxy helper support
   vmdk            vmdk image format support
   vmnet           vmnet.framework network backend support
   vnc             VNC server
@@ -349,8 +376,6 @@ disabled with --disable-FEATURE, default is enabled if available
   linux-user      all linux usermode emulation targets
   bsd-user        all BSD usermode emulation targets
   pie             Position Independent Executables
-
-NOTE: The object files are built at the place where configure is launched
 ```
 </details>
 
