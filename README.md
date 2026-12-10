@@ -1,5 +1,5 @@
-[aguslr/docker-qemu-appimage][1]
-================================
+[podapod/qemu-appimage][1]
+==========================
 
 [![docker-pulls](https://img.shields.io/docker/pulls/aguslr/qemu-appimage)](https://hub.docker.com/r/aguslr/qemu-appimage) [![image-size](https://img.shields.io/docker/image-size/aguslr/qemu-appimage/latest)](https://hub.docker.com/r/aguslr/qemu-appimage)
 
@@ -10,7 +10,7 @@ This *Docker* image sets up a container to build QEMU AppImages.
 Installation
 ------------
 
-To use *docker-qemu-appimage*, run the container. Any [argument will be passed
+To use *qemu-appimage*, run the container. Any [argument will be passed
 to the `configure` script](#container) before compiling QEMU:
 
 1. Clone and start the container:
@@ -470,12 +470,12 @@ Instead of pulling the image from a remote repository, you can build it locally:
 
 1. Clone the repository:
 
-       git clone https://github.com/aguslr/docker-qemu-appimage.git
+       git clone https://github.com/podapod/qemu-appimage.git
 
 2. Change into the newly created directory and use `docker-compose` to build and
    launch the container:
 
-       cd docker-qemu-appimage && docker-compose up --build -d
+       cd qemu-appimage && docker-compose up --build -d
 
 
 References
@@ -489,7 +489,7 @@ References
 - [QEMU disk image utility — QEMU documentation][6]
 
 
-[1]: https://github.com/aguslr/docker-qemu-appimage
+[1]: https://github.com/podapod/qemu-appimage
 [2]: https://github.com/qemu/qemu/blob/45ae97993a75f975f1a01d25564724c7e10a543f/configure#L831
 [3]: http://web.archive.org/web/http://dustymabe.com/2015/01/11/qemu-img-backing-files-a-poor-mans-snapshotrollback/
 [4]: https://github.com/probonopd/qemu-ppc/blob/master/.travis.yml
